@@ -4,5 +4,5 @@ import dotenv from "dotenv";
 dotenv.config();
 
 app.listen(process.env.PORT,()=>{
-    console.log("A szerver fut")
+    console.log("A szerver fut");
 })

@@ -10,5 +10,6 @@ KonyvRouter.post("/books",postKonyv);
 
 KonyvRouter.put("/books/:id",putchKonyvAtirasa);
 
-KonyvRouter.delete("/books/:id",deleteKonyvTorlese)
+KonyvRouter.delete("/books/:id",deleteKonyvTorlese);
+
 export default KonyvRouter;

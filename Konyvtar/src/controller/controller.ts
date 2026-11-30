@@ -52,7 +52,7 @@ export const putchKonyvAtirasa = async (req: Request, res: Response) =>{
         const modositas=new Konyv(req.body);
 
         const KM: KonytarManager = new KonytarManager();
-        if(await KM.KonyvModositasa(parseInt(id as string),modositas)==false)
+        if(await KM.KonyvModositasa(parseInt(id as string),modositas.toJSON())==false)
             return res.status(404).send("A könyv nem létezik!");
         else
             return res.status(200).send("Sikeres Módosítás!");
@@ -63,11 +63,12 @@ export const putchKonyvAtirasa = async (req: Request, res: Response) =>{
 
 export const deleteKonyvTorlese = async (req: Request, res: Response) =>{
     try {
-        const {id} = req.body;
+        const {id} = req.params;
         const KM:KonytarManager = new KonytarManager();
         await KM.KonyvTorlese(parseInt(id as string));
-        return res.status(204).send("NO CONTENT")
+        return res.status(204).send("NO CONTENT");
     } catch (error) {
-        return res.send(404).send("Nem sikerült törölni!")
+        console.log(error);
+        return res.status(404).send("Nem sikerült törölni!");
     }
 }

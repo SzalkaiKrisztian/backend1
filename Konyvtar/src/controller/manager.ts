@@ -144,10 +144,11 @@ export class KonytarManager{
             const kapcs = await mysql.createConnection(config);
             const [row] = await kapcs.query<ResultSetHeader>("DELETE FROM konyv WHERE konyv.id = ?;",[id]);
             await kapcs.end();
+            console.log(row);
             if(row.affectedRows==0)
-                Promise.reject("0 rows");
+                return Promise.reject();
         } catch (error) {
-            Promise.reject(error);
+            return Promise.reject(error);
         }
     }
 }
